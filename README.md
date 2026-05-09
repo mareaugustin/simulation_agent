@@ -1,4 +1,4 @@
-# 🐑🐺👤 Simulation Proies / Prédateurs / Chasseurs - NetLogo
+# Simulation Proies / Prédateurs / Chasseurs - NetLogo
 
 Une simulation à base d'agents modélisant un écosystème équilibré
 avec trois espèces : des proies (Leuks), des prédateurs (Boukis)
@@ -68,7 +68,7 @@ cd ~/NetLogo
 
 ---
 
-## 📥 Cloner le projet
+## Cloner le projet
 
 ### 1. Vérifier que Git est installé
 
@@ -193,9 +193,9 @@ Dans la section **Pens**, ajoute 3 stylos :
 
 | Pen name | Couleur | Update commands |
 |---|---|---|
-| `leuks` | Rouge 🔴 | `plot count leuks` |
-| `boukis` | Noir ⚫ | `plot count boukis` |
-| `chasseurs` | Bleu 🔵 | `plot count chasseurs` |
+| `leuks` | Rouge | `plot count leuks` |
+| `boukis` | Noir | `plot count boukis` |
+| `chasseurs` | Bleu | `plot count chasseurs` |
 
 Pour chaque stylo :
 ```
@@ -313,14 +313,14 @@ Leuks remontent
 
 ---
 
-## 🛠️ Développé avec
+## Développé avec
 
 - [NetLogo 7.0.4](https://ccl.northwestern.edu/netlogo/)
 - Ubuntu Linux
 
 ---
 
-## 👤 Auteur
+## Auteurs
 
 **[MiLLOGOG Maré Augustin & OUEDRAOGO Abdoul Koudous]**
 Projet de Modélisation à Base d'Agents
