@@ -10,29 +10,28 @@ et des chasseurs.
 
 - [Prérequis](#prérequis)
 - [Installation de NetLogo](#installation-de-netlogo)
-- [Cloner le projet](#cloner-le-projet)
-- [Ouvrir le projet dans NetLogo](#ouvrir-le-projet-dans-netlogo)
-- [Créer l'interface](#créer-linterface)
+- [Télécharger le projet](#télécharger-le-projet)
 - [Lancer la simulation](#lancer-la-simulation)
 - [Description des paramètres](#description-des-paramètres)
 - [Description des espèces](#description-des-espèces)
+- [Mécanismes d'équilibre](#mécanismes-déquilibre)
 
 ---
 
 ## Prérequis
 
-- Système : **Linux Ubuntu** (ou Windows/Mac)
-- **Java** installé
-- **NetLogo 7.0.4**
-- **Git** installé
+La seule chose dont tu as besoin est **NetLogo 7.0.4**.
+C'est tout !
 
 ---
 
 ## Installation de NetLogo
 
-### 1. Vérifier Java
+### Sur Linux Ubuntu
 
-Ouvre un terminal et tape :
+#### 1. Vérifier Java (requis pour NetLogo)
+
+Ouvre un terminal (Ctrl+Alt+T) et tape :
 
 ```bash
 java -version
@@ -45,270 +44,221 @@ sudo apt update
 sudo apt install default-jdk -y
 ```
 
-### 2. Télécharger NetLogo
+#### 2. Télécharger NetLogo
 
 ```bash
 cd ~/Downloads
 wget https://ccl.northwestern.edu/netlogo/7.0.4/NetLogo-7.0.4-64.tgz
 ```
 
-### 3. Extraire et installer
+#### 3. Extraire et installer
 
 ```bash
 tar -xzf NetLogo-7.0.4-64.tgz
 mv NetLogo\ 7.0.4 ~/NetLogo
 ```
 
-### 4. Lancer NetLogo
+#### 4. Lancer NetLogo
 
-```bash
-cd ~/NetLogo
-./netlogo-gui.sh
-```
-
----
-
-## Cloner le projet
-
-### 1. Vérifier que Git est installé
-
-```bash
-git --version
-```
-
-Si Git n'est pas installé :
-
-```bash
-sudo apt install git -y
-```
-
-### 2. Cloner le dépôt
-
-```bash
-cd ~
-git clone https://github.com/mareaugustin/simulation_agent.git
-```
-
----
-
-## Ouvrir le projet dans NetLogo
-
-1. Lance NetLogo :
 ```bash
 cd ~/NetLogo
 ./NetLogo
 ```
 
-2. Dans NetLogo :
+---
+
+### Sur Windows
+
 ```
-File → Open → navigue vers ton dossier cloné
-→ sélectionne : proies_predateurs_chasseurs.nlogo
+1. Va sur https://ccl.northwestern.edu/netlogo/7.0.4/
+2. Télécharge "NetLogo 7.0.4 Windows"
+3. Double-clique sur le fichier .exe téléchargé
+4. Suis les instructions d'installation
+5. Ouvre NetLogo depuis le bureau
+```
+
+### Sur Mac
+
+```
+1. Va sur https://ccl.northwestern.edu/netlogo/7.0.4/
+2. Télécharge "NetLogo 6.3.0 Mac"
+3. Double-clique sur le fichier .dmg téléchargé
+4. Glisse NetLogo dans ton dossier Applications
+5. Ouvre NetLogo depuis les Applications
+```
+
+---
+
+## Télécharger le projet
+
+### Option 1 : Avec Git
+
+```bash
+git clone https://github.com/mareaugustin/simulation_agent.git
+```
+
+### Option 2 : Sans Git
+
+```
+1. Va sur la page GitHub du projet
+2. Clique sur le bouton vert "Code"
+3. Clique sur "Download ZIP"
+4. Extrais le ZIP sur ton ordinateur
+```
+
+---
+
+## Lancer la simulation
+
+> C'est LA partie la plus importante.
+> C'est vraiment simple, suis juste ces étapes :
+
+### Étape 1 : Ouvrir le fichier
+
+```
+Double-clique sur le fichier :
+→ proies_predateurs_chasseurs.nlogo
+
+OU
+
+Ouvre NetLogo → File → Open
+→ navigue vers le fichier
 → clique Open
 ```
 
----
-
-## Créer l'Interface
-
-> **IMPORTANT** : L'interface doit être créée manuellement.
-> Suis ces étapes dans l'ordre.
-
----
-
-### Étape 1 — Créer les Sliders
-
-Dans l'onglet **Interface** :
-**Clic-droit** dans la zone blanche → **Slider**
-
-Crée ces **11 sliders** dans l'ordre :
-
-| Variable globale | Min | Max | Valeur par défaut |
-|---|---|---|---|
-| `initial-leuks` | 0 | 250 | 100 |
-| `initial-boukis` | 0 | 100 | 30 |
-| `initial-chasseurs` | 0 | 50 | 10 |
-| `taux-naiss-leuks` | 0 | 20 | 4 |
-| `taux-naiss-boukis` | 0 | 20 | 4 |
-| `taux-naiss-chasseurs` | 0 | 20 | 5 |
-| `energy-conso-herb` | 0 | 50 | 4 |
-| `energy-conso-leuks` | 0 | 100 | 20 |
-| `energy-conso-boukis` | 0 | 50 | 30 |
-| `herbe-temps-repouss` | 0 | 100 | 30 |
-| `seuil-boukis` | 0 | 100 | 20 |
-
-Pour chaque slider :
-```
-1. Clic-droit → Slider
-2. Remplis "Global variable" avec le nom exact du tableau
-3. Remplis Min, Max, Value
-4. Clique OK
-```
-
----
-
-### Étape 2 — Créer les Boutons
-
-**Bouton Initialiser :**
-```
-Clic-droit → Button
-Display name  : Initialiser
-Commands      : setup
-Forever       : NON (décoché)
-→ OK
-```
-
-**Bouton Lancer :**
-```
-Clic-droit → Button
-Display name  : Lancer
-Commands      : go
-Forever       : OUI (coché)
-→ OK
-```
-
----
-
-### Étape 3 — Créer les Moniteurs
-
-**Clic-droit → Monitor** pour chacun :
-
-| Display name | Reporter |
-|---|---|
-| `Leuks` | `count leuks` |
-| `Boukis` | `count boukis` |
-| `Chasseurs` | `count chasseurs` |
-
----
-
-### Étape 4 — Créer le Graphique
+### Étape 2 : La simulation est prête !
 
 ```
-Clic-droit → Plot
-Name          : Populations
-X axis label  : Temps
-Y axis label  : Nombre
+Tout est déjà là, tu n'as rien à configurer :
+Le code est chargé
+Les boutons sont là
+Les sliders sont là
+Le graphique est là
+Les moniteurs sont là
 ```
 
-Dans la section **Pens**, ajoute 3 stylos :
-
-| Pen name | Couleur | Update commands |
-|---|---|---|
-| `leuks` | Rouge | `plot count leuks` |
-| `boukis` | Noir | `plot count boukis` |
-| `chasseurs` | Bleu | `plot count chasseurs` |
-
-Pour chaque stylo :
-```
-1. Clique sur + pour ajouter
-2. Tape le nom
-3. Clique sur le carré de couleur pour choisir
-4. Tape la commande dans "Update commands"
-```
-
-Clique **OK**
-
----
-
-### Étape 5 — Vérifier le code
-
-```
-1. Clique sur l'onglet "Code"
-2. Clique sur le bouton "Check" (en bas à droite)
-3. Tu dois voir : "No errors found"
-```
-
----
-
-### Étape 6 — Sauvegarder
-
-```
-Ctrl + S
-```
-
----
-
-## Lancer la Simulation
+### Étape 3 : Lancer
 
 ```
 1. Clique sur "Initialiser"
-   → Tu vois apparaître les agents dans la zone graphique
+   → Les agents apparaissent dans la zone graphique
+   → Tu vois des moutons rouges, loups noirs, personnes bleues
 
 2. Clique sur "Lancer"
    → La simulation démarre
+   → Le graphique se trace en temps réel
 
-3. Observe le graphique "Populations"
-   → Courbe rouge  : les Leuks (proies)
-   → Courbe noire  : les Boukis (prédateurs)
-   → Courbe bleue  : les Chasseurs
+3. Clique sur "Lancer" à nouveau pour arrêter
+```
 
-4. Clique sur "Lancer" à nouveau pour arrêter
+### Ce que tu dois voir
+
+```
+Dans la zone de simulation :
+Moutons rouges  → ce sont les Leuks (proies)
+Loups noirs     → ce sont les Boukis (prédateurs)
+Personnes bleues → ce sont les Chasseurs
+Vert / Blanc    → l'herbe (présente / consommée)
+
+Dans le graphique :
+Courbe rouge  → population des Leuks
+Courbe noire  → population des Boukis
+Courbe bleue  → population des Chasseurs
+
+Dans les moniteurs :
+[ Leuks: XX ]  [ Boukis: XX ]  [ Chasseurs: XX ]
 ```
 
 ---
 
 ## Description des Paramètres
 
-| Paramètre | Rôle |
-|---|---|
-| `initial-leuks` | Nombre de leuks au démarrage |
-| `initial-boukis` | Nombre de boukis au démarrage |
-| `initial-chasseurs` | Nombre de chasseurs au démarrage |
-| `taux-naiss-leuks` | Probabilité (%) de reproduction des leuks |
-| `taux-naiss-boukis` | Probabilité (%) de reproduction des boukis |
-| `taux-naiss-chasseurs` | Probabilité (%) de reproduction des chasseurs |
-| `energy-conso-herb` | Énergie gagnée par un leuk en mangeant l'herbe |
-| `energy-conso-leuks` | Énergie gagnée par un bouki en mangeant un leuk |
-| `energy-conso-boukis` | Énergie gagnée par un chasseur en tuant un bouki |
-| `herbe-temps-repouss` | Nombre de ticks avant que l'herbe repousse |
-| `seuil-boukis` | Seuil de boukis déclenchant la reproduction des chasseurs |
+Tu peux modifier ces sliders pour expérimenter :
+
+| Paramètre | Rôle | Valeur conseillée |
+|---|---|---|
+| `initial-leuks` | Nombre de leuks au démarrage | 100 |
+| `initial-boukis` | Nombre de boukis au démarrage | 30 |
+| `initial-chasseurs` | Nombre de chasseurs au démarrage | 10 |
+| `taux-naiss-leuks` | Probabilité de reproduction des leuks | 4 |
+| `taux-naiss-boukis` | Probabilité de reproduction des boukis | 4 |
+| `taux-naiss-chasseurs` | Probabilité de reproduction des chasseurs | 5 |
+| `energy-conso-herb` | Énergie gagnée en mangeant l'herbe | 4 |
+| `energy-conso-leuks` | Énergie gagnée en mangeant un leuk | 20 |
+| `energy-conso-boukis` | Énergie gagnée en tuant un bouki | 30 |
+| `herbe-temps-repouss` | Temps avant que l'herbe repousse | 30 |
+| `seuil-boukis` | Seuil déclenchant la reproduction des chasseurs | 20 |
+| `seuil-leuks` | Seuil de protection des leuks | 30 |
+| `seuil-protection-boukis` | Seuil de protection des boukis | 5 |
+
+> **Conseil** : Change un seul slider à la fois
+> et observe l'effet sur le graphique !
 
 ---
 
 ## Description des Espèces
 
 ```
-HERBE (patches)
-   → Pousse sur le sol (vert)
-   → Est mangée par les leuks (devient blanc)
-   → Repousse après un certain nombre de ticks
+HERBE (cases vertes/blanches)
+   → Pousse sur le sol
+   → Mangée par les Leuks → devient blanche
+   → Repousse automatiquement après un certain temps
 
 LEUKS (rouge) - les proies
    → Se déplacent aléatoirement
-   → Mangent l'herbe pour gagner de l'énergie
+   → Mangent l'herbe pour survivre
    → Se reproduisent selon taux-naiss-leuks
    → Meurent si énergie = 0 ou mangés par un bouki
+   → Protégés si leur nombre < seuil-leuks
 
 BOUKIS (noir) - les prédateurs
    → Se déplacent aléatoirement
-   → Mangent les leuks pour gagner de l'énergie
+   → Chassent les leuks pour survivre
    → Se reproduisent selon taux-naiss-boukis
    → Meurent si énergie = 0 ou chassés par un chasseur
+   → Protégés si leur nombre < seuil-protection-boukis
 
 CHASSEURS (bleu) - les régulateurs
    → Se dirigent vers le bouki le plus proche
-   → Tuent les boukis pour gagner de l'énergie
+   → Chassent les boukis pour survivre
+   → Mangent l'herbe si les boukis sont trop rares
    → Se reproduisent UNIQUEMENT si boukis > seuil-boukis
-   → Meurent si énergie = 0
+   → Ne chassent pas si boukis < seuil-protection-boukis
 ```
 
 ---
 
-## ⚖️ Mécanisme d'Équilibre
+## Mécanismes d'Équilibre
+
+Le système est **toujours équilibré** grâce à 5 mécanismes :
 
 ```
-Boukis trop nombreux (> seuil)
-        │
-        ▼
-Chasseurs se reproduisent plus
-        │
-        ▼
-Boukis diminuent
-        │
-        ▼
-Leuks remontent
-        │
-        ▼
-Équilibre rétabli
+MÉCANISME 1 : Protection des Leuks
+→ Si leuks trop peu → ils reçoivent de l'énergie bonus
+→ Ils ne peuvent pas disparaître
+
+MÉCANISME 2 : Protection des Boukis
+→ Si boukis trop peu → ils reçoivent de l'énergie bonus
+→ Ils ne peuvent pas disparaître
+
+MÉCANISME 3 : Boukis respectent les Leuks
+→ Si leuks trop peu → boukis arrêtent de chasser
+→ Les leuks ont le temps de se reproduire
+
+MÉCANISME 4 : Chasseurs respectent les Boukis
+→ Si boukis trop peu → chasseurs arrêtent de chasser
+→ Les boukis ont le temps de se reproduire
+
+MÉCANISME 5 : Survie des Chasseurs
+→ Si pas de boukis → chasseurs mangent l'herbe
+→ Les chasseurs ne meurent pas de faim
+```
+
+### Résultat
+
+```
+Aucune espèce ne disparaît jamais complètement.
+Le système oscille mais reste toujours en vie.
 ```
 
 ---
